@@ -1,0 +1,621 @@
+{
+  "name": "AI Lead Responder & Appointment Setter (Dental Clinic)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Request an Appointment",
+        "formDescription": "Bright Smile Dental, Austin TX. Tell us a little about what you need and we'll get back to you within minutes.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "placeholder": "Jane Smith",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "jane@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone",
+              "placeholder": "(512) 555-0123",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What do you need help with?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Checkup and cleaning"
+                  },
+                  {
+                    "option": "Tooth pain or emergency"
+                  },
+                  {
+                    "option": "Invisalign or braces"
+                  },
+                  {
+                    "option": "Teeth whitening"
+                  },
+                  {
+                    "option": "Dental implants"
+                  },
+                  {
+                    "option": "Something else"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "When would you like to come in?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "As soon as possible"
+                  },
+                  {
+                    "option": "This week"
+                  },
+                  {
+                    "option": "In the next 2 weeks"
+                  },
+                  {
+                    "option": "Just exploring options"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Do you have dental insurance?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Not sure"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Anything else we should know?",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false,
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thanks! Check your inbox, we've just sent you a few open appointment times."
+            }
+          }
+        }
+      },
+      "id": "2fc950fc-8760-48fb-b9a5-a56fc945295d",
+      "name": "Lead Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "3680638a-8d37-444a-9697-0641441fa040"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "40c1543a-15d8-4164-8dd4-32b3cdf9e761",
+              "name": "businessName",
+              "value": "Bright Smile Dental",
+              "type": "string"
+            },
+            {
+              "id": "cf24a7d5-3e29-4265-88d2-5a67d9e5b614",
+              "name": "city",
+              "value": "Austin, Texas",
+              "type": "string"
+            },
+            {
+              "id": "ba6a4382-6b7e-4aa8-b1dd-2c17465a1f63",
+              "name": "phone",
+              "value": "(512) 555-0100",
+              "type": "string"
+            },
+            {
+              "id": "8d2a561c-e9ed-476e-b8d9-60fc15104b0b",
+              "name": "bookingLink",
+              "value": "https://cal.com/YOUR-USERNAME/30min",
+              "type": "string"
+            },
+            {
+              "id": "0380440d-4bec-4353-be2d-3a8f454b5687",
+              "name": "ownerEmail",
+              "value": "YOUR-EMAIL@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "e76ddd68-f848-4ecc-9f18-22cad376b50d",
+              "name": "signature",
+              "value": "Sarah, Patient Coordinator, Bright Smile Dental",
+              "type": "string"
+            },
+            {
+              "id": "b232dd82-ca6a-4d6d-96b7-8f5c57d4d96d",
+              "name": "timezone",
+              "value": "America/Chicago",
+              "type": "string"
+            },
+            {
+              "id": "d00f6de2-367d-472f-b748-77890b1dab32",
+              "name": "slotMinutes",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "483d829f-214e-4cdd-a517-19780b74487e",
+              "name": "openHour",
+              "value": 9,
+              "type": "number"
+            },
+            {
+              "id": "f32c0b3c-40f0-413e-9069-a015a88e47cf",
+              "name": "closeHour",
+              "value": 17,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8acbdcf8-ec4c-4293-87a0-cba3be5245aa",
+      "name": "Clinic Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "timeMin": "={{ $now }}",
+        "timeMax": "={{ $now.plus({ days: 10 }) }}",
+        "options": {
+          "orderBy": "startTime"
+        }
+      },
+      "id": "deefed40-4b1c-441c-8af8-baaa27d4ddfb",
+      "name": "Check Calendar",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        440,
+        300
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Finds the next 3 free 30-minute appointment slots in business hours,\n// based on the events already on the Google Calendar.\nconst cfg = $('Clinic Settings').first().json;\nconst tz = cfg.timezone;\nconst slotMinutes = Number(cfg.slotMinutes) || 30;\nconst openHour = Number(cfg.openHour) || 9;\nconst closeHour = Number(cfg.closeHour) || 17;\n\n// Busy times from Google Calendar (skip empty items when the calendar has no events)\nconst busy = $input.all()\n  .map(i => i.json)\n  .filter(e => e && e.start && e.end)\n  .map(e => ({\n    start: DateTime.fromISO(e.start.dateTime || e.start.date, { zone: tz }),\n    end: DateTime.fromISO(e.end.dateTime || e.end.date, { zone: tz }),\n  }));\n\nconst now = DateTime.now().setZone(tz);\n// Earliest slot: at least 2 hours from now, rounded up to the next slot boundary\nlet cursor = now.plus({ hours: 2 }).startOf('hour');\nconst slots = [];\n\nfor (let i = 0; i < 24 * 14 && slots.length < 3; i++) {\n  const isWeekday = cursor.weekday <= 5; // Mon-Fri\n  const startMin = cursor.hour * 60 + cursor.minute;\n  const endMin = startMin + slotMinutes;\n  const inHours = startMin >= openHour * 60 && endMin <= closeHour * 60;\n  if (isWeekday && inHours) {\n    const end = cursor.plus({ minutes: slotMinutes });\n    const clash = busy.some(b => cursor < b.end && end > b.start);\n    if (!clash) {\n      slots.push({ start: cursor.toISO(), label: cursor.toFormat(\"cccc, LLL d 'at' h:mm a ZZZZ\") });\n      cursor = cursor.plus({ hours: 3 }); // spread the options out a bit\n      continue;\n    }\n  }\n  cursor = cursor.plus({ minutes: slotMinutes });\n}\n\nreturn [{ json: {\n  openSlots: slots,\n  openSlotsText: slots.map((s, n) => `${n + 1}. ${s.label}`).join('\\n'),\n} }];\n"
+      },
+      "id": "db3ba2fd-643c-4b26-9f58-afd5088aca95",
+      "name": "Find Open Slots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the friendly front-desk assistant for {{ $('Clinic Settings').first().json.businessName }}, a dental clinic in {{ $('Clinic Settings').first().json.city }}.\nA new patient just filled out the appointment request form on the website. Your job:\n1. Score how ready this lead is to book (1 = just browsing, 10 = needs to come in now).\n   Higher scores for: tooth pain or emergency, wants to come in ASAP or this week, has insurance, high-value services (implants, Invisalign).\n   Lower scores for: just exploring, vague or missing details.\n2. Label the lead Hot (8-10), Warm (5-7) or Cold (1-4).\n3. Write a short, warm, human-sounding reply email (under 140 words) that:\n   - greets them by first name and mentions their specific need,\n   - if they mention pain, shows empathy and says we keep same-day emergency slots,\n   - offers these open appointment times exactly as written:\n{{ $('Find Open Slots').first().json.openSlotsText }}\n   - includes this booking link as an HTML link: {{ $('Clinic Settings').first().json.bookingLink }}\n   - says they can also just reply to this email or call {{ $('Clinic Settings').first().json.phone }},\n   - never gives medical advice, never mentions prices, never says you are an AI,\n   - ends with this signature: {{ $('Clinic Settings').first().json.signature }}\n   Use simple HTML (<p>, <br>, <a>). No markdown.\n\nLead details:\n- Name: {{ $('Lead Form').first().json['Full Name'] }}\n- Email: {{ $('Lead Form').first().json['Email'] }}\n- Phone: {{ $('Lead Form').first().json['Phone'] }}\n- Needs help with: {{ $('Lead Form').first().json['What do you need help with?'] }}\n- Wants to come in: {{ $('Lead Form').first().json['When would you like to come in?'] }}\n- Dental insurance: {{ $('Lead Form').first().json['Do you have dental insurance?'] }}\n- Notes: {{ $('Lead Form').first().json['Anything else we should know?'] || 'none' }}\n\nReply with ONLY valid JSON, no code fences, in exactly this shape:\n{\"score\": 0, \"category\": \"Hot|Warm|Cold\", \"summary\": \"one sentence for the clinic staff\", \"email_subject\": \"...\", \"email_body_html\": \"...\"}"
+      },
+      "id": "27ae243b-9a17-40df-9482-06d7b40f3fe7",
+      "name": "AI Qualify & Write Reply",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-latest",
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "id": "45ce2943-a660-49a0-a728-06f0f56c5a65",
+      "name": "Gemini (free)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns the AI's reply into clean fields, with safe fallbacks if the AI\n// returns something unexpected.\nconst raw = $json.text || '';\nlet ai = {};\ntry {\n  const match = raw.match(/\\{[\\s\\S]*\\}/);\n  ai = JSON.parse(match ? match[0] : raw);\n} catch (e) {\n  ai = {};\n}\n\nconst lead = $('Lead Form').first().json;\nconst cfg = $('Clinic Settings').first().json;\nconst score = Math.max(1, Math.min(10, parseInt(ai.score, 10) || 5));\nconst category = ['Hot', 'Warm', 'Cold'].includes(ai.category)\n  ? ai.category : (score >= 8 ? 'Hot' : score >= 5 ? 'Warm' : 'Cold');\nconst firstName = String(lead['Full Name'] || '').trim().split(' ')[0] || 'there';\n\nconst fallbackBody = `<p>Hi ${firstName},</p><p>Thanks for reaching out to ${cfg.businessName}! We'd love to help.</p><p>Here are our next open times:<br>${$('Find Open Slots').first().json.openSlotsText.replace(/\\n/g, '<br>')}</p><p>You can grab one here: <a href=\"${cfg.bookingLink}\">${cfg.bookingLink}</a> or just reply to this email.</p><p>${cfg.signature}</p>`;\n\nconst submittedAt = lead.submittedAt || new Date().toISOString();\nconst respondedAt = new Date().toISOString();\n\nreturn [{ json: {\n  name: lead['Full Name'],\n  firstName,\n  email: lead['Email'],\n  phone: lead['Phone'],\n  service: lead['What do you need help with?'],\n  timeline: lead['When would you like to come in?'],\n  insurance: lead['Do you have dental insurance?'],\n  notes: lead['Anything else we should know?'] || '',\n  score,\n  category,\n  summary: ai.summary || 'AI summary unavailable',\n  emailSubject: ai.email_subject || `${firstName}, let's get you scheduled at ${cfg.businessName}`,\n  emailBody: ai.email_body_html || fallbackBody,\n  submittedAt,\n  respondedAt,\n  responseSeconds: Math.round((new Date(respondedAt) - new Date(submittedAt)) / 1000),\n} }];\n"
+      },
+      "id": "1057a5a6-c948-4e53-97c3-772f90aa2459",
+      "name": "Clean Up AI Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ $json.emailSubject }}",
+        "message": "={{ $json.emailBody }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Clinic Settings').first().json.businessName }}"
+        }
+      },
+      "id": "a5d328ee-6795-4e03-b4b0-811868291d5d",
+      "name": "Email the Lead",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1360,
+        100
+      ],
+      "webhookId": "834561ee-a8e2-4a52-9268-1848ef829b29"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/YOUR-SHEET-ID/edit",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Submitted At": "={{ $json.submittedAt }}",
+            "Name": "={{ $json.name }}",
+            "Email": "={{ $json.email }}",
+            "Phone": "={{ $json.phone }}",
+            "Service": "={{ $json.service }}",
+            "Timeline": "={{ $json.timeline }}",
+            "Insurance": "={{ $json.insurance }}",
+            "Score": "={{ $json.score }}",
+            "Category": "={{ $json.category }}",
+            "AI Summary": "={{ $json.summary }}",
+            "Response Time (sec)": "={{ $json.responseSeconds }}",
+            "Status": "Contacted"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Insurance",
+              "displayName": "Insurance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Summary",
+              "displayName": "AI Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Response Time (sec)",
+              "displayName": "Response Time (sec)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "227674b8-d5a3-49de-8a76-75c9228aa481",
+      "name": "Log Lead to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1360,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e29a8924-1b32-48f1-89c1-c0d2f0e8dac9",
+              "leftValue": "={{ $json.category }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1a0645c4-a969-45e8-8482-cb7cad535590",
+      "name": "Is it a Hot Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Clinic Settings').first().json.ownerEmail }}",
+        "subject": "=HOT LEAD ({{ $json.score }}/10): {{ $json.name }}, {{ $json.service }}",
+        "message": "=<p><b>{{ $json.summary }}</b></p><p>Name: {{ $json.name }}<br>Phone: <a href=\"tel:{{ $json.phone }}\">{{ $json.phone }}</a><br>Email: {{ $json.email }}<br>Wants: {{ $json.service }} ({{ $json.timeline }})<br>Insurance: {{ $json.insurance }}<br>Notes: {{ $json.notes }}</p><p>The AI already emailed them open times {{ $json.responseSeconds }} seconds after they submitted. Call them now to lock it in.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "32a0ae88-6d67-4a81-9bd3-fb57fa5250b2",
+      "name": "Alert the Clinic",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1600,
+        480
+      ],
+      "webhookId": "58d814e1-b4e4-4d4d-ab08-3451abd3d2a5"
+    },
+    {
+      "parameters": {
+        "content": "## AI Lead Responder for a Dental Clinic\nA patient fills out the form, and within seconds they get a personal email with 3 real open times from the calendar. Gemini scores the lead (Hot/Warm/Cold), every lead is logged to Google Sheets, and hot leads trigger an alert to the clinic.\n\n**Edit 'Clinic Settings' first** (booking link, your email, time zone).",
+        "height": 260,
+        "width": 420
+      },
+      "id": "1fc0d384-c09b-4fde-98ee-154133c04cc3",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -40
+      ]
+    }
+  ],
+  "connections": {
+    "Lead Form": {
+      "main": [
+        [
+          {
+            "node": "Clinic Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clinic Settings": {
+      "main": [
+        [
+          {
+            "node": "Check Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Calendar": {
+      "main": [
+        [
+          {
+            "node": "Find Open Slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Open Slots": {
+      "main": [
+        [
+          {
+            "node": "AI Qualify & Write Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini (free)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Qualify & Write Reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Qualify & Write Reply": {
+      "main": [
+        [
+          {
+            "node": "Clean Up AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Up AI Reply": {
+      "main": [
+        [
+          {
+            "node": "Email the Lead",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Lead to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is it a Hot Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it a Hot Lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert the Clinic",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
