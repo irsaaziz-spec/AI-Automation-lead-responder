@@ -158,8 +158,8 @@ The same workflow fits any appointment-based business. To adapt it, change the *
 
 I build AI automations that help US service businesses respond faster, book more appointments and spend less time on admin.
 
-- Email: YOUR-EMAIL
-- LinkedIn: YOUR-LINKEDIN-URL
-- Upwork: YOUR-UPWORK-URL
+- Email: irsaaz2016@gmail.com
+- LinkedIn: https://www.linkedin.com/in/irsa-aziz-266923249/
+
 
 *Bright Smile Dental is a fictional business used for this demo.*
